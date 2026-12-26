@@ -39,7 +39,7 @@
       <link rel="modulepreload" crossorigin href="assets/motion-DkGfgpBf.js">
       <link rel="modulepreload" crossorigin href="assets/react-C9ZaLTBV.js">
       <link rel="modulepreload" crossorigin href="assets/preload-helper-BZ1Pz5am.js">
-      <link rel="stylesheet" crossorigin href="assets/index-D1BCwr6u.css?v=7">
+      <link rel="stylesheet" crossorigin href="assets/index-D1BCwr6u.css?v=12">
     </head>
 
     <body class="loading">
@@ -81,7 +81,7 @@
             html{background:#08150e;color-scheme:dark}
             /* Le site est visible pendant le chargement → les animations se jouent. */
             /* Remplace l'animation 3D du hero par l'image (poster) : on masque le canvas WebGL de la scène. */
-            [data-home-anchor="track"] canvas { display: none !important; }
+            [data-home-anchor="track"] canvas:not([data-hero-seq]) { display: none !important; }
             /* Page de chargement : vert de l'image (Anoof) au lieu du marron d'origine. */
             [data-scene-loader] { background-color: #252f29 !important; }
             /* Lève le scroll-lock du bundle : les textes ne doivent jamais figer le scroll. */
@@ -89,6 +89,24 @@
             /* Hero : "Heritage" en haut-droite (descendu, taille réduite), "Modern" en bas-gauche. */
             .home-read .text-u-76 { left: auto !important; right: 5% !important; top: 55% !important; margin-top: 0 !important; font-size: calc(80 * var(--u)) !important; }
             .home-read .text-u-186 { left: 4% !important; top: auto !important; bottom: 25% !important; margin-top: 0 !important; font-size: calc(90 * var(--u)) !important; }
+            /* Le hero texte passe AU-DESSUS du canvas image-sequence (z-index:1) : il etait cache par les images. */
+            .home-read { z-index: 5 !important; }
+            .home-read .text-u-76, .home-read .text-u-186, .home-read .split--words { z-index: 5 !important; }
+            /* === Workshop (Where Heaven Meets Earth) : corrections === */
+            /* 1. Citation trop petite -> agrandir (modere pour ne pas chevaucher la photo) */
+            p.split--words.type-ui:not([class*="w-"]):not([class*="indent"]):not([class*="whitespace"]) { font-size: clamp(14px,3.7vw,16px) !important; line-height:1.45 !important; max-width:330px !important; }
+            /* 2. Badge makers-mark : le sortir du coin photo -> le descendre sous la photo */
+            .makers-mark { top:auto !important; bottom:-84px !important; left:10px !important; }
+            /* 3. Photo produit finale : pleine largeur comme les autres */
+            img[alt^="A woman reads"] { width:100% !important; max-width:none !important; height:auto !important; }
+            /* 4. Android : la photo 1 passait DEVANT le bloc auteur (icône designers cachee).
+               On remonte le conteneur citation+auteur (top-766) au-dessus de la photo. */
+            [class*="top-766"] { z-index: 999 !important; }
+            /* 4b. Android etroit : l'auteur reste a sa place naturelle (sous la citation),
+               on descend la photo pour lui laisser un espace clair (pas de chevauchement). */
+            @media (max-width:375px){
+                .story-photo { margin-top: 70px !important; }
+            }
             /* Page de chargement : superposée au site, fade out JS (pas de CSS transition). */
             #loading-page { position: fixed; inset: 0; z-index: 99999; background: #14221b url('scene/loading-official.webp') center/cover no-repeat;
                 display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(63vh - 20px); }
@@ -107,13 +125,86 @@
         /* Version téléphone : hero empile proprement (titre au-dessus, paragraphe dessous, 1881 décalé) */
         @media (max-width:640px){
             .home-read .split--develop .split-word,
-            .home-read .split--develop .split-unit { font-size:46px; }
-            .home-read .split--develop:nth-of-type(2) { transform:translate(-120px,-215px); }
-            .home-read .split--develop:nth-of-type(3) { transform:translate(120px,-215px); }
-            .home-read .split--words { transform:translate(-140px,60px); }
+            .home-read .split--develop .split-unit { font-size:42px; }
+            .home-read .split--develop:nth-of-type(2) { transform:translate(-110px,-235px); }
+            .home-read .split--develop:nth-of-type(3) { transform:translate(65px,-205px); }
+            .home-read .split--words { transform:translate(0px,60px); }
             .home-read p[class*="right-(--gx"] { left:auto; right:20px; }
+            .home-read [class*="bottom-32"] > div { margin-left:16px; margin-right:auto; }
+            .home-read [class*="bottom-32"] { text-align:left; }
+            /* Labels (Orbits + The Stone/Form/Meaning) a droite */
+            p.split--words[class*="top-0"],
+            p.split--words[class*="top-207"] { left:auto !important; right:24px !important; text-align:right !important; }
+            /* Paragraphes des blocs a gauche, comme le hero */
+            .step-flow { left:16px !important; right:auto !important; }
+            /* Paragraphe monte (ne touche plus le bas) */
+            .step-flow p.split--words { transform:translateY(-60px) !important; }
+            /* Titres des blocs montes (espace avec le paragraphe + degagent le bijou) */
+            .step-flow h2 { transform:translateY(-80px) !important; }
+        }
+        /* Selecteur de langue : conteneur bien visible (cadre net) */
+        .lang-menu-list { background:#0c2418fa !important; border:1px solid #feeac645 !important; box-shadow:0 12px 32px rgba(0,0,0,.5) !important; }
+        /* Mobile (tactile) : fondu ENG<->ARB a position fixe (ghost aligne sur ENG), zero probleme de clip */
+        @media (pointer:coarse){
+            .roll-ghost-line{top:0 !important;opacity:0}
+            .roll-tap .roll-gchar,.roll-tap .roll-char{translate:0 0 !important}
+            .roll-tap .roll-face-line{animation-name:cf-out;animation-duration:1.5s;animation-timing-function:ease-in-out}
+            .roll-tap .roll-ghost-line{animation-name:cf-in;animation-duration:1.5s;animation-timing-function:ease-in-out}
+        }
+        @keyframes cf-out{
+            0%{opacity:1}
+            30%{opacity:0}
+            70%{opacity:0}
+            100%{opacity:1}
+        }
+        @keyframes cf-in{
+            0%{opacity:0}
+            30%{opacity:1}
+            70%{opacity:1}
+            100%{opacity:0}
+        }
+        /* Mobile : texte atelier pleine largeur, label aligne, pas de coupure a droite */
+        @media (max-width:640px){
+            .story-process{left:15px !important;margin-left:0 !important;width:calc(100vw - 30px) !important;top:26px !important;display:block !important}
+            .story-process p{width:100% !important;max-width:100% !important;text-indent:0 !important;padding-left:0 !important}
+            .story-process > div{margin-bottom:12px !important}
+            .arrow-link{width:max-content !important;white-space:nowrap !important}
+            /* Fleche : dans le flux apres le texte (plus de decalage fixe qui la fait chevaucher) */
+            .arrow-link-arrow{position:relative !important;top:auto !important;left:auto !important;display:inline-block !important;margin-left:6px !important;vertical-align:middle !important}
         }
         </style>
+        <script>
+        /* Roll langue au tap (mobile) : one-shot ~0.7s puis retour au repos */
+        (function(){
+            if(!window.matchMedia || !matchMedia('(pointer:coarse)').matches) return;
+            document.addEventListener('pointerdown', function(e){
+                var t = e.target && e.target.closest ? e.target.closest('.roll-trigger') : null;
+                if(!t) return;
+                t.classList.add('roll-tap');
+                clearTimeout(t.__rt);
+                t.__rt=setTimeout(function(){t.classList.remove('roll-tap');t.__rt=0;},1700);
+            }, true);
+        })();
+        </script>
+        <script>
+        /* Photo pendentif : centrer horizontalement sur mobile (plein cadre centre, marge additive) */
+        (function(){
+            function center(){
+                if(window.innerWidth>=640) return;
+                var im=[].slice.call(document.querySelectorAll('img')).filter(function(i){return (i.currentSrc||i.src||'').indexOf('home-sofa-reading')>-1;})[0];
+                if(!im) return;
+                var f=im.parentElement;
+                while(f && f!==document.body && !/(^|\s)max-sm:w-\d|(^|\s)w-\d/.test(f.className||'')) f=f.parentElement;
+                if(!f || f===document.body) return;
+                var w=f.getBoundingClientRect().width;
+                var left=parseFloat(getComputedStyle(f).left)||0;
+                var ml=(window.innerWidth - w)/2 - left;
+                if(Math.abs(ml)>0.5) f.style.setProperty('margin-left', ml.toFixed(1)+'px', 'important');
+            }
+            center();
+            setInterval(center, 500);
+        })();
+        </script>
         <div id="root"></div>
         <div id="loading-page" role="status" aria-live="polite" aria-label="Loading">
             <span class="lw"><img src="assets/logo-header-DqVsTKW8.svg" alt="Anoof Joharji"></span>
@@ -142,7 +233,7 @@
                     document.body.classList.remove('loading');
                     var s0 = document.createElement('script');
                     s0.type = 'module'; s0.crossOrigin = 'anonymous';
-                    s0.src = 'assets/index-anoof-v2.js?v=ws72';
+                    s0.src = 'assets/index-anoof-v2.js?v=ws81';
                     document.body.appendChild(s0);
                     return;
                 }
@@ -167,7 +258,7 @@
                     var s = document.createElement('script');
                     s.type = 'module';
                     s.crossOrigin = 'anonymous';
-                    s.src = 'assets/index-anoof-v2.js?v=ws72';
+                    s.src = 'assets/index-anoof-v2.js?v=ws81';
                     document.body.appendChild(s);
                 }
                 var ll = lp.querySelector('.ll i');
@@ -218,7 +309,9 @@
         var ovFaded = false;
         (function ovFade() {
             if (ovFaded) return;
-            if (window.scrollY > 4 || (video.duration && video.currentTime > 0.05)) {
+            var mobile = window.innerWidth < 640;
+            var ready = mobile ? !!window.__heroFramesReady : true;
+            if (ready && (window.scrollY > 4 || (video.duration && video.currentTime > 0.05))) {
                 ovFaded = true;
                 ov.style.opacity = '0';
                 setTimeout(function () { ov.remove(); }, 600);
@@ -265,6 +358,7 @@
             var video = section.querySelector('video');
             if (!video) { requestAnimationFrame(pump); return; }
             if (video !== lastVideo) { lastVideo = video; neutralize(video); }
+            if (window.innerWidth < 640) { requestAnimationFrame(pump); return; } /* Mobile : video cachee, les images pilotent le hero — on ne gaspille pas de decode. */
             if (!video.duration || !isFinite(video.duration)) { requestAnimationFrame(pump); return; }
             /* Scrub STRICT : la video suit le scroll au millimetre et s'arrete
                des que le scroll s'arrete. PAS d'inertie, PAS de coast : plus de
@@ -273,9 +367,10 @@
             var endY = cream ? Math.max(1, cream.getBoundingClientRect().top + window.scrollY) : section.offsetHeight;
             var progress = Math.min(1, Math.max(0, window.scrollY / endY));
             pos = progress * video.duration;
-            /* Throttle 4K : seek au plus toutes les 45 ms (~22/s, capacite decode). */
+            /* Throttle : seek au plus toutes les X ms. Mobile = plus lent (decode), PC = 45ms. */
+            var thr = window.innerWidth < 640 ? 100 : 45;
             var nowT = performance.now();
-            if (nowT - lastSeek >= 45 && Math.abs(pos - lastPos) > 0.008) {
+            if (nowT - lastSeek >= thr && Math.abs(pos - lastPos) > 0.008) {
                 video.__pw = true; video.currentTime = pos; video.__pw = false;
                 lastSeek = nowT; lastPos = pos;
             }
@@ -287,10 +382,98 @@
     else init();
 })();
         </script>
-      <style>/* Pas d'effet de scroll (parallax) sur l'image de la section Prova */
+        <script>/* Hero : sequence d'images sur canvas (methode Apple) - chaque frame
+           est une image prechargee, affichee instantanement au scroll. Zero seek, zero lag. */
+        (function(){
+          var N=124, frames=[], loaded=0, canvas=null, ctx=null, cur=-1, host=null, creamEl=null;
+          function findCream(){
+            if(creamEl && document.contains(creamEl)) return creamEl;
+            var ss=document.querySelectorAll('section');
+            for(var i=0;i<ss.length;i++){
+              var m=getComputedStyle(ss[i]).backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+              if(m && +m[1]>230 && +m[2]>200 && +m[3]>150 && +m[3]<205){ creamEl=ss[i]; return creamEl; }
+            }
+            return null;
+          }
+          function boot(){
+            var v=document.querySelector('video[data-herotest]');
+            if(!v) return false;
+            host=v.parentElement;
+            if(!host) return false;
+            canvas=document.createElement('canvas');
+            canvas.setAttribute('data-hero-seq','1');
+            canvas.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;z-index:1;';
+            host.appendChild(canvas);
+            ctx=canvas.getContext('2d');
+            v.style.display='none';
+            for(var i=0;i<N;i++){
+              var im=new Image();
+              im.onload=function(){loaded++; if(loaded>=N) window.__heroFramesReady=true;};
+              im.src='scene/hero-frames/f_'+String(i+1).padStart(3,'0')+'.webp';
+              frames.push(im);
+            }
+            return true;
+          }
+          var cw=0, ch=0, endYCache=0;
+          function measure(){
+            if(!canvas||!host) return;
+            var r=host.getBoundingClientRect();
+            cw=Math.max(1,Math.round(r.width*window.devicePixelRatio));
+            ch=Math.max(1,Math.round(r.height*window.devicePixelRatio));
+            var cream=findCream();
+            var track=document.querySelector('[data-home-anchor="track"]');
+            endYCache=cream?Math.max(1,cream.getBoundingClientRect().top+window.scrollY):(track?Math.max(1,track.offsetHeight):document.body.scrollHeight);
+            if(canvas.width!==cw||canvas.height!==ch){ canvas.width=cw; canvas.height=ch; }
+          }
+          function drawFrame(im){
+            var iw=im.naturalWidth, ih=im.naturalHeight;
+            if(!iw||!ih||!cw||!ch) return;
+            var scale=Math.max(cw/iw, ch/ih);
+            var dw=iw*scale, dh=ih*scale;
+            ctx.drawImage(im, (cw-dw)/2, (ch-dh)/2, dw, dh);
+          }
+          function draw(){
+            if(!canvas||!ctx) return;
+            if(!endYCache) measure();
+            var endY=endYCache||document.body.scrollHeight;
+            var progress=Math.min(1,Math.max(0,window.scrollY/endY));
+            var idx=Math.min(N-1,Math.floor(progress*N));
+            if(idx!==cur){
+              var im=frames[idx];
+              if(im&&im.complete&&im.naturalWidth){
+                ctx.clearRect(0,0,cw,ch);
+                drawFrame(im);
+                cur=idx;
+              }
+            }
+            requestAnimationFrame(draw);
+          }
+          window.addEventListener('resize', measure);
+          var tries=0;
+          var iv=setInterval(function(){
+            if(window.innerWidth>=640){ clearInterval(iv); return; } /* PC : la video 4K reste, pas de canvas. */
+            if(boot()){ clearInterval(iv); measure(); requestAnimationFrame(draw); }
+            if(++tries>40) clearInterval(iv);
+          },250);
+        })();
+        </script>
+        <script>/* Hero mobile : version legere 720p au lieu de la 4K (moins de lag) */
+              (function(){
+                var iv=setInterval(function(){
+                  if(window.innerWidth>=640) return;
+                  var v=document.querySelector('video[data-herotest]');
+                  if(v && (v.currentSrc||v.getAttribute('src')||'').indexOf('4k-scrub')>=0){
+                    v.src='scene/hero-voile-720p.mp4?v=anoof18';
+                    v.load();
+                  }
+                },400);
+                setTimeout(function(){clearInterval(iv);},30000);
+              })();
+              </script>
+              <style>/* Pas d'effet de scroll (parallax) sur l'image de la section Prova */
       .prova-room{transform:none !important;}
       /* Section raccourcie : hauteur ajustee au cadre photo (plus d'espace vide) */
-      [data-home-anchor="prova"]{height:calc(992 * var(--u)) !important;}
+      [data-home-anchor="prova"]{height:calc(660 * var(--u)) !important;}
       /* Bloc fixe : aucun effet de scroll sur le titre/texte/photo */
       [data-home-anchor="prova"] .prova-drift{transform:none !important;}
       [data-home-anchor="prova"] .split-unit{transform:none !important;opacity:1 !important;}
@@ -304,19 +487,46 @@
       /* Section Prova : la video living-room est remplacee par la photo foot.webp.
          Calque image opaque dans le cadre ; la video reste sous le calque. */
       (function () {
-          var SRC = 'assets/foot.webp?v=foot1';
+          var SRC = 'assets/prova-portrait.webp?v=port7';
           function ensure() {
               var sec = document.querySelector('[data-home-anchor="prova"]');
               if (!sec) return;
               var frame = sec.querySelector('.prova-room-frame');
               if (!frame) return;
-              if (!sec.querySelector('img[data-prova-still]')) {
-                  var img = document.createElement('img');
+              if (!sec.querySelector('[data-prova-still]')) {
+                  const img = document.createElement('img');
                   img.setAttribute('data-prova-still', '1');
                   img.src = SRC;
                   img.alt = '';
-                  img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none;z-index:1;transform:translateY(50px);';
+                  img.style.cssText = 'position:absolute;left:0;right:0;top:calc(128 * var(--u));height:calc(840 * var(--u));width:100%;object-fit:cover;object-position:50% 40%;opacity:1;pointer-events:none;z-index:1;';
                   sec.insertBefore(img, sec.firstChild);
+              }
+              // zoom-out-on-scroll: bijou commence zoomé, le scroll dézoome jusqu'à tout montrer
+              sec.style.overflow = 'hidden';
+              const applyZoom = () => {
+                  const im = sec.querySelector('[data-prova-still]');
+                  if (!im) return;
+                  const r = sec.getBoundingClientRect();
+                  const vh = innerHeight;
+                  const jewelryY = 0.52 * r.height;
+                  const startTop = vh - jewelryY;
+                  let p = (startTop - r.top) / (vh * 0.5);
+                  p = Math.max(0, Math.min(1, p));
+                  const scale = 2.4 - 1.4 * p;
+                  im.style.transformOrigin = '50% 52%';
+                  im.style.transform = 'scale(' + scale.toFixed(3) + ')';
+                  // Le dégradé du haut suit la photo : même zoom, il ne se décale plus.
+                  const ft = sec.querySelector('[data-prova-fade-top]');
+                  if (ft) {
+                      ft.style.transformOrigin = '50% 52%';
+                      ft.style.transform = 'scale(' + scale.toFixed(3) + ')';
+                  }
+              };
+              applyZoom();
+              if (!sec.__zoomBound) {
+                  sec.__zoomBound = true;
+                  addEventListener('scroll', applyZoom, {passive: true});
+                  addEventListener('resize', applyZoom);
               }
               if (!sec.querySelector('[data-prova-fade]')) {
                   var photo = sec.querySelector('img[data-prova-still]');
@@ -329,7 +539,7 @@
                   var photo = sec.querySelector('img[data-prova-still]');
                   var fadeTop = document.createElement('div');
                   fadeTop.setAttribute('data-prova-fade-top', '1');
-                  fadeTop.style.cssText = 'position:absolute;left:0;right:0;top:calc(50px);height:calc(280 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14) 0%, rgb(8 21 14) 30%, rgb(8 21 14 / 0.65) 45%, rgb(8 21 14 / 0.3) 62%, rgb(8 21 14 / 0) 100%);';
+                  fadeTop.style.cssText = 'position:absolute;left:0;right:0;top:0;height:calc(300 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14) 0%, rgb(8 21 14) 42%, rgb(8 21 14 / 0.72) 58%, rgb(8 21 14 / 0.35) 76%, rgb(8 21 14 / 0) 100%);';
                   sec.insertBefore(fadeTop, photo.nextSibling);
               }
               var vids = frame.querySelectorAll('video');
@@ -353,6 +563,7 @@
           if (v.__wsBound) return;
           v.__wsBound = true;
           v.muted = true;
+          v.loop = false;
           var _play = v.play.bind(v), _pause = v.pause.bind(v);
           v.play = function () { return Promise.resolve(v); };
           v.pause = function () {};
@@ -381,6 +592,37 @@
         setInterval(scan, 400);
         window.__ws = 'ok';
       } catch(e) { window.__ws='err:'+e.message; }
+      </script>
+      <script>
+      /* Anneau makers-mark (logo tournant) : le deplacer a DROITE, sur la jonction
+         photo/vidéo de la section story, en chevauchant les deux. Mobile uniquement.
+         Le bundle impose top/left (priorite superieure au CSS), donc on force via
+         style inline !important. Valeurs verifiees : anneau a x=270, y=6090 (jonction). */
+      (function(){
+        function place(){
+          if(window.innerWidth>640) return;
+          var m=document.querySelector('.makers-mark'); if(!m) return;
+          var op=m.offsetParent; if(!op) return;
+          var sec=m.closest('section,[data-home-anchor]')||document;
+          var video=sec.querySelector('video'); if(!video) return;
+          var sy=window.scrollY;
+          var vt=video.getBoundingClientRect().top+sy;
+          var imgs=[].slice.call(sec.querySelectorAll('img')).filter(function(i){return i.getBoundingClientRect().height>100;});
+          var photo=null,best=1e9;
+          imgs.forEach(function(i){var r=i.getBoundingClientRect();var d=Math.abs((r.bottom+sy)-vt);if(d<best){best=d;photo=i;}});
+          if(!photo) return;
+          var line=photo.getBoundingClientRect().bottom+sy;
+          var opTop=op.getBoundingClientRect().top+sy;
+          var rh=m.getBoundingClientRect().height;
+          m.style.setProperty('top',(line-opTop-rh/2)+'px','important');
+          m.style.setProperty('left','auto','important');
+          m.style.setProperty('right','8px','important');
+        }
+        place();
+        [300,800,1500,2500,4000].forEach(function(t){setTimeout(place,t);});
+        var st; window.addEventListener('scroll',function(){clearTimeout(st);st=setTimeout(place,120);},{passive:true});
+        window.addEventListener('resize',place);
+      })();
       </script>
   </body>
 </html>
