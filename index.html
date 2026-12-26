@@ -73,8 +73,8 @@
                 // navigation de contenu → page 404 (fondu noir)
                 e.preventDefault(); e.stopPropagation();
                 var f = document.getElementById('fade');
-                if (f) { f.style.opacity = '1'; setTimeout(function () { location.href = 'apercu.html?v=5'; }, 500); }
-                else location.href = 'apercu.html?v=5';
+                if (f) { f.style.opacity = '1'; setTimeout(function () { location.replace('apercu.html?v=5'); }, 500); }
+                else location.replace('apercu.html?v=5');
             }
             document.addEventListener('click', go, true);
         })();
