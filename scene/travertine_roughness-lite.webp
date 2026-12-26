@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Latente. Light objects from Porto. Stone, ceramic and metal bodies with the light inside: an object by day, a room by evening."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://latentelight.com/" />
+        <meta property="og:site_name" content="Latente" />
+        <meta property="og:title" content="Latente. Light objects. Porto." />
+        <meta property="og:description" content="Light objects from Porto: an object by day, a room by evening." />
+        <meta property="og:image" content="https://latentelight.com/og/latente-og-v1.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Found a place for it? The words over the lit onyx of a Latente lamp." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#0c0707" />
+        <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+        <meta name="googlebot" content="noindex" />
+        <meta name="bingbot" content="noindex" />
+        <meta name="yandex" content="noindex" />
+
+        <link rel="preload" href="/fonts/cotype/aeonik-regular.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="preload" href="/fonts/jen-wagner/editors-note-light-italic.woff" as="font" type="font/woff" crossorigin />
+        <link rel="stylesheet" href="/fonts/myfonts/Latente.css" />
+
+        <title>Latente. Light objects. Porto.</title>
+      <script type="module" crossorigin src="/assets/index-D4ikMVVK.js"></script>
+      <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-hePW80VL.js">
+      <link rel="modulepreload" crossorigin href="/assets/motion-DkGfgpBf.js">
+      <link rel="modulepreload" crossorigin href="/assets/react-C9ZaLTBV.js">
+      <link rel="modulepreload" crossorigin href="/assets/preload-helper-BZ1Pz5am.js">
+      <link rel="stylesheet" crossorigin href="/assets/index-D1BCwr6u.css">
+    </head>
+
+    <body>
+        <div id="root"></div>
+    </body>
+</html>

@@ -1,0 +1,87 @@
+{
+  "revision": "12",
+  "wood": {
+    "albedo": "oak-reference-generated.webp",
+    "normal": "oak-reference_normal.webp",
+    "roughness": "oak-reference_roughness.webp",
+    "colour_space_albedo": "sRGB",
+    "colour_space_data_maps": "Non-Color",
+    "tint_srgb": "#ded9cf",
+    "tint_linear": [
+      0.7304607400903537,
+      0.6938717612919899,
+      0.6239603916750761
+    ],
+    "saturation": 0.65,
+    "roughness_multiplier": 1.0,
+    "roughness_floor": 0.6,
+    "normal_strength": 0.22,
+    "specular_intensity": 0.4,
+    "ior": 1.38,
+    "mapping": "radial solid timber",
+    "mapping_axial_m": 0.48,
+    "mapping_radial_m": 0.22,
+    "mapping_tilt_degrees": 20,
+    "mapping_centre_y_up": 0.85,
+    "mapping_pith_depth_y_up": -0.28,
+    "wrap": "mirrored_repeat",
+    "albedo_gamma": 0.8
+  },
+  "onyx": {
+    "albedo": "onyx-user-reference.webp",
+    "emissive": "onyx-user-reference.webp",
+    "normal": "onyx-user_normal.webp",
+    "roughness": "onyx-user_roughness.webp",
+    "colour_space_albedo_and_emission": "sRGB",
+    "colour_space_data_maps": "Non-Color",
+    "diffuse_tint_srgb_on": "#897a66",
+    "diffuse_tint_linear_on": [
+      0.2501583,
+      0.1946178,
+      0.1328683
+    ],
+    "diffuse_tint_srgb_off": "#c7b89f",
+    "emission_tint_srgb": "#ffdfb3",
+    "emission_tint_linear": [
+      1.0,
+      0.7379104088,
+      0.4507857828
+    ],
+    "emission_strength_at_100_percent": 1.85,
+    "indirect_emission_strength": 12.0,
+    "roughness_multiplier": 1.0,
+    "normal_strength": 0.4,
+    "texture_physical_tile_m": 0.3,
+    "wrap": "mirrored_repeat",
+    "note": "Revision12 photographic pass: same bitmap, geometry and UV; higher direct radiance with ACES HDR highlight rolloff and restrained bloom. Portable GLBs remain accepted revision11; exact presentation lives in viewer lighting modules.",
+    "webgl_crystal_response": {
+      "source_normal": "nonPerturbedNormal: actual mesh normal before any normal texture",
+      "world_light_direction": [
+        -0.55,
+        0.65,
+        0.8
+      ],
+      "formula": "n=normalize(world_normal); n.z=abs(n.z); clamp(0.20 + 1.10 * dot(n, normalize(light_direction)), 0.52, 1.12)",
+      "range": [
+        0.52,
+        1.12
+      ],
+      "colour_change": "facet response is scalar only; the shared emission tint is warmer in revision07",
+      "portable_gltf_note": "Standard glTF has no directional emission. Keep the real mesh relief and PBR maps; use viewer installCrystalRelief to reproduce the exact WebGL emission response.",
+      "diagnostic_query": "crystalRelief=0 disables only the emission response"
+    }
+  },
+  "renderer": {
+    "tone_mapping": "ACESFilm",
+    "exposure": 0.96,
+    "output_colour_space": "sRGB",
+    "webgl_room": "Dim architectural panels, desaturated matte stone floor, asymmetric light pool, sparse studio reflection cards and cached area-key floor shadow.",
+    "webgl_insert_bounce": "Five warm point approximations positioned from accepted mineral geometry, intensity0.65 front/0.38 rear at100%, range0.55m; dimmer-scaled and absent when off.",
+    "background_fog_density": 0.038,
+    "wood_polish": "Warm oak with finer physical grain, linear Rec709 saturation/gamma correction shared by all renderers, warm fill instead of cool grey fill; stone settings preserved.",
+    "portable_wood": "The finalizer bakes the same linear Rec709 saturation/gamma/tint and roughness clamp into PNGs under qa/material08-portable-oak-*.png, then embeds them in the existing JPEG-compressed portable GLB. KHR_materials_specular .40, KHR_materials_ior 1.38 and normal scale .26 are exported.",
+    "photographic_rig": "viewer/photographic.js; broad area highlights, shadowed key, dark fill, rear strip, sparse PMREM cards",
+    "postprocess": "Half-float HDR with4xMSAA, restrained bloom, subtle vignette, single OutputPass display transform",
+    "geometry_source": "revision11 byte-identical GLBs; lighting pass only"
+  }
+}

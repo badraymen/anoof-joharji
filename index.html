@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta http-equiv="Cache-Control" content="no-store" />
+        <meta http-equiv="Pragma" content="no-cache" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="manifest" href="/site.webmanifest" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="Latente. Light objects from Porto. Stone, ceramic and metal bodies with the light inside: an object by day, a room by evening."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://latentelight.com/" />
+        <meta property="og:site_name" content="Latente" />
+        <meta property="og:title" content="Latente. Light objects. Porto." />
+        <meta property="og:description" content="Light objects from Porto: an object by day, a room by evening." />
+        <meta property="og:image" content="https://latentelight.com/og/latente-og-v1.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="Found a place for it? The words over the lit onyx of a Latente lamp." />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="theme-color" content="#0c0707" />
+        <meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+        <meta name="googlebot" content="noindex" />
+        <meta name="bingbot" content="noindex" />
+        <meta name="yandex" content="noindex" />
+
+        <link rel="preload" href="fonts/cotype/aeonik-regular.ttf" as="font" type="font/ttf" crossorigin />
+        <link rel="preload" href="fonts/jen-wagner/editors-note-light-italic.woff" as="font" type="font/woff" crossorigin />
+        <link rel="stylesheet" href="fonts/myfonts/Latente.css" />
+
+        <title>Anoof Joharji</title>
+      <!-- Le bundle React est ajouté dynamiquement APRÈS la page de chargement (voir plus bas). -->
+      <link rel="modulepreload" crossorigin href="assets/rolldown-runtime-hePW80VL.js">
+      <link rel="modulepreload" crossorigin href="assets/motion-DkGfgpBf.js">
+      <link rel="modulepreload" crossorigin href="assets/react-C9ZaLTBV.js">
+      <link rel="modulepreload" crossorigin href="assets/preload-helper-BZ1Pz5am.js">
+      <link rel="stylesheet" crossorigin href="assets/index-D1BCwr6u.css?v=7">
+    </head>
+
+    <body class="loading">
+        <div id="fade" style="position:fixed;inset:0;background:#08150e;z-index:99999;opacity:0;pointer-events:none;transition:opacity .5s ease"></div>
+        <script>
+        /* Navigation de contenu (Collection, Discover Orbit, cartes produits…) → page 404 (apercu.html).
+           Les contrôles du header (logo, menu, close, langue, panier, back-to-top) gardent leur comportement normal.
+           La page originale Collection reste dans le code (non supprimée), seulement sa navigation est isolée.
+           Intercepte en phase capture (avant React). Fondu noir avant le passage. */
+        (function () {
+            function go(e) {
+                var el = e.target.closest('a, button, [role=button], [role=link], .tap-area, [data-roll-trigger]');
+                if (!el) {
+                    var t = e.target;
+                    while (t && t !== document.body) {
+                        if (getComputedStyle(t).cursor === 'pointer') { el = t; break; }
+                        t = t.parentElement;
+                    }
+                }
+                if (!el) return;
+                var aria = (el.getAttribute('aria-label') || '').toLowerCase();
+                if (el.closest('.lang-menu')) return;                 // langue
+                if (aria.indexOf('home') !== -1) return;              // logo / accueil
+                if (aria.indexOf('cart') !== -1) return;              // panier
+                if (el.getAttribute('href') === '/') return;          // lien logo
+                if (el.tagName === 'BUTTON' && (el.textContent || '').trim().toLowerCase().indexOf('menu') === 0) return;   // toggle menu
+                if (el.tagName === 'BUTTON' && (el.textContent || '').trim().toLowerCase().indexOf('close') === 0) return;  // close du menu
+                if (aria.indexOf('back to top') !== -1) return;       // retour en haut
+                var href = el.getAttribute('href') || '';
+                if (/^https?:\/\//i.test(href)) return;               // lien externe (Instagram…) → ouvre normalement
+                // navigation de contenu → page 404 (fondu noir)
+                e.preventDefault(); e.stopPropagation();
+                var f = document.getElementById('fade');
+                if (f) { f.style.opacity = '1'; setTimeout(function () { location.href = 'apercu.html?v=5'; }, 500); }
+                else location.href = 'apercu.html?v=5';
+            }
+            document.addEventListener('click', go, true);
+        })();
+        </script>
+        <style>
+            html{background:#08150e;color-scheme:dark}
+            /* Le site est visible pendant le chargement → les animations se jouent. */
+            /* Remplace l'animation 3D du hero par l'image (poster) : on masque le canvas WebGL de la scène. */
+            [data-home-anchor="track"] canvas { display: none !important; }
+            /* Page de chargement : vert de l'image (Anoof) au lieu du marron d'origine. */
+            [data-scene-loader] { background-color: #252f29 !important; }
+            /* Lève le scroll-lock du bundle : les textes ne doivent jamais figer le scroll. */
+            html { overflow-y: auto !important; }
+            /* Hero : "Heritage" en haut-droite (descendu, taille réduite), "Modern" en bas-gauche. */
+            .home-read .text-u-76 { left: auto !important; right: 5% !important; top: 55% !important; margin-top: 0 !important; font-size: calc(80 * var(--u)) !important; }
+            .home-read .text-u-186 { left: 4% !important; top: auto !important; bottom: 25% !important; margin-top: 0 !important; font-size: calc(90 * var(--u)) !important; }
+            /* Page de chargement : superposée au site, fade out JS (pas de CSS transition). */
+            #loading-page { position: fixed; inset: 0; z-index: 99999; background: #14221b url('scene/loading-official.webp') center/cover no-repeat;
+                display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(63vh - 20px); }
+            #loading-page.done { pointer-events: none; }
+            /* Le site est visible sous la page de chargement. */
+            #loading-page .lw { display: block; overflow: hidden; transform: translateX(45px); }
+            #loading-page .lw img { width: 220px; display: block; filter: invert(93%) sepia(6%) saturate(300%) hue-rotate(340deg) brightness(95%); }
+            #loading-page .ll { position: relative; display: block; width: 160px; height: 1px; margin-top: 28px; transform: translateX(45px);
+                background: rgba(230,220,200,0.2); overflow: hidden; }
+            #loading-page .ll i { position: absolute; inset: 0; transform-origin: left; transform: scaleX(0);
+                background: #e6dcc8; transition: transform 0.3s ease-out; }
+            /* Grain sur le fond de la page de chargement. */
+            #loading-page::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+                background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+                opacity: 0.5; mix-blend-mode: overlay; }
+        </style>
+        <div id="root"></div>
+        <div id="loading-page" role="status" aria-live="polite" aria-label="Loading">
+            <span class="lw"><img src="assets/logo-header-DqVsTKW8.svg" alt="Anoof Joharji"></span>
+            <span class="ll"><i></i></span>
+        </div>
+        <script>
+            /* Supprime TOUTE 3D : bloque les contextes WebGL (scène Latente + moteur 3D désactivés).
+               Le site garde uniquement le 2D (vidéo hero, textes). Gain GPU + perf. */
+            (function () {
+                var orig = HTMLCanvasElement.prototype.getContext;
+                HTMLCanvasElement.prototype.getContext = function (type, attrs) {
+                    if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null;
+                    return orig.call(this, type, attrs);
+                };
+            })();
+        </script>
+        <script>
+            /* Page de chargement : sort du noir (fade-in), barre ~2,5 s, puis fondu lisse.
+               Le bundle ne se charge qu'APRES le fade-in : le site ne transoit jamais. */
+            (function () {
+                var lp = document.getElementById('loading-page');
+                if (!lp) return;
+                /* Une seule page de chargement par onglet : sautée au rafraîchissement. */
+                if (sessionStorage.getItem('anoof-loaded') === '1') {
+                    lp.style.display = 'none';
+                    document.body.classList.remove('loading');
+                    var s0 = document.createElement('script');
+                    s0.type = 'module'; s0.crossOrigin = 'anonymous';
+                    s0.src = 'assets/index-anoof-v2.js?v=ws70';
+                    document.body.appendChild(s0);
+                    return;
+                }
+                sessionStorage.setItem('anoof-loaded', '1');
+                /* Fond noir : le fade-in sort du noir. */
+                document.body.style.background = '#14221b';
+                /* Fade-in JS (rAF) : le loader sort du noir petit a petit. */
+                lp.style.transition = 'none';
+                lp.style.opacity = '0';
+                var fadeInStart = performance.now();
+                (function fadeIn(now) {
+                    var t = Math.min(1, ((now || performance.now()) - fadeInStart) / 1200);
+                    lp.style.opacity = String(t);
+                    if (t < 1) requestAnimationFrame(fadeIn);
+                })();
+                /* Bundle charge AU moment du reveal : les animations d'entree
+                   des textes se jouent pendant le fondu de sortie -> visibles. */
+                var bundleLoaded = false;
+                function loadBundle() {
+                    if (bundleLoaded) return;
+                    bundleLoaded = true;
+                    var s = document.createElement('script');
+                    s.type = 'module';
+                    s.crossOrigin = 'anonymous';
+                    s.src = 'assets/index-anoof-v2.js?v=ws70';
+                    document.body.appendChild(s);
+                }
+                var ll = lp.querySelector('.ll i');
+                var start = performance.now(), minTime = 2500;
+                /* Fondu JS lisse au revealed. */
+                function smoothReveal() {
+                    lp.style.transition = 'none';
+                    var duration = 900, t0 = performance.now();
+                    function step(now) {
+                        var t = Math.min(1, (now - t0) / duration);
+                        var eased = t * t * (3 - 2 * t);
+                        lp.style.opacity = String(1 - eased);
+                        if (t < 1) requestAnimationFrame(step);
+                        else lp.style.display = 'none';
+                    }
+                    requestAnimationFrame(step);
+                }
+                (function tick() {
+                    var p = Math.min(1, (performance.now() - start) / minTime);
+                    if (ll) ll.style.transform = 'scaleX(' + p + ')';
+                    if (p < 1) requestAnimationFrame(tick);
+                    else {
+                        lp.classList.add('done');
+                        document.body.classList.remove('loading');
+                        loadBundle();
+                        smoothReveal();
+                    }
+                })();
+            })();
+        </script>
+        <script>
+            /* Hero : la video est rendue par le bundle React. Ce script ne fait que
+   lier la lecture au scroll (pas de loop) et lever le verrou overflow du bundle. */
+(function () {
+    function init() {
+        var section = document.querySelector('[data-home-anchor="track"]');
+        if (!section) { setTimeout(init, 200); return; }
+        var video = section.querySelector('video');
+        if (!video) { setTimeout(init, 200); return; }
+
+        /* Fondu poster -> video : calque image poster au-dessus de la video,
+           qui se fond en sortant au premier scroll (lisse le micro-saut). */
+        var ov = document.createElement('img');
+        ov.src = 'scene/poster-hero.webp?v=anoof3';
+        ov.alt = '';
+        ov.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity 0.5s ease-out;pointer-events:none;';
+        (video.parentElement || video.parentNode).appendChild(ov);
+        var ovFaded = false;
+        (function ovFade() {
+            if (ovFaded) return;
+            if (window.scrollY > 4 || (video.duration && video.currentTime > 0.05)) {
+                ovFaded = true;
+                ov.style.opacity = '0';
+                setTimeout(function () { ov.remove(); }, 600);
+            } else requestAnimationFrame(ovFade);
+        })();
+
+        var html = document.documentElement;
+        new MutationObserver(function () {
+            if (html.style.overflow === 'hidden') html.style.overflow = '';
+        }).observe(html, { attributes: true, attributeFilter: ['style'] });
+
+        var pos = 0, lastVideo = null, creamEl = null, lastSeek = 0, lastPos = -1;
+        function findCream() {
+            if (creamEl && document.contains(creamEl)) return creamEl;
+            for (const s of document.querySelectorAll('section')) {
+                const m = getComputedStyle(s).backgroundColor.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+                if (m && +m[1] > 230 && +m[2] > 200 && +m[3] > 150 && +m[3] < 205) { creamEl = s; return s; }
+            }
+            return null;
+        }
+        function neutralize(video) {
+            if (video.__neut) return;
+            video.__neut = true;
+            try {
+                var desc = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
+                video.__pw = false;
+                Object.defineProperty(video, 'currentTime', {
+                    configurable: true,
+                    get: function () { return desc.get.call(video); },
+                    set: function (v) { if (video.__pw) desc.set.call(video, v); }
+                });
+            } catch (e) {}
+            video.pause = function () {};
+            video.play = function () { return Promise.resolve(video); };
+            try { Object.defineProperty(video, 'playbackRate', { configurable: true, get: function () { return 1; }, set: function () {} }); } catch (e) {}
+        }
+        function pump() {
+            /* Navigation interne : React recree la section -> on la requere a nouveau. */
+            if (!document.contains(section)) {
+                section = document.querySelector('[data-home-anchor="track"]');
+                if (!section) { requestAnimationFrame(pump); return; }
+                lastVideo = null;
+            }
+            var video = section.querySelector('video');
+            if (!video) { requestAnimationFrame(pump); return; }
+            if (video !== lastVideo) { lastVideo = video; neutralize(video); }
+            if (!video.duration || !isFinite(video.duration)) { requestAnimationFrame(pump); return; }
+            /* Scrub STRICT : la video suit le scroll au millimetre et s'arrete
+               des que le scroll s'arrete. PAS d'inertie, PAS de coast : plus de
+               lecture autonome apres arret du scroll (ni lag, ni self-play). */
+            var cream = findCream();
+            var endY = cream ? Math.max(1, cream.getBoundingClientRect().top + window.scrollY) : section.offsetHeight;
+            var progress = Math.min(1, Math.max(0, window.scrollY / endY));
+            pos = progress * video.duration;
+            /* Throttle 4K : seek au plus toutes les 45 ms (~22/s, capacite decode). */
+            var nowT = performance.now();
+            if (nowT - lastSeek >= 45 && Math.abs(pos - lastPos) > 0.008) {
+                video.__pw = true; video.currentTime = pos; video.__pw = false;
+                lastSeek = nowT; lastPos = pos;
+            }
+            requestAnimationFrame(pump);
+        }
+        requestAnimationFrame(pump);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+})();
+        </script>
+      <style>/* Pas d'effet de scroll (parallax) sur l'image de la section Prova */
+      .prova-room{transform:none !important;}
+      /* Section raccourcie : hauteur ajustee au cadre photo (plus d'espace vide) */
+      [data-home-anchor="prova"]{height:calc(992 * var(--u)) !important;}
+      /* Bloc fixe : aucun effet de scroll sur le titre/texte/photo */
+      [data-home-anchor="prova"] .prova-drift{transform:none !important;}
+      [data-home-anchor="prova"] .split-unit{transform:none !important;opacity:1 !important;}
+      /* Supprime le poster de la video living-room (image avif) : plus de flash au rechargement */
+      [data-home-anchor="prova"] .prova-room-frame img{display:none !important;}
+      /* Masque le fond floute React qui recouvrait la photo foot.webp */
+      [data-home-anchor="prova"] .blur-xl{display:none !important;}
+      /* Le texte (titre/paragraphe/bouton) reste au-dessus de la photo */
+      [data-home-anchor="prova"] .prova-flow{position:relative !important; z-index:2 !important;}</style>
+      <script>
+      /* Section Prova : la video living-room est remplacee par la photo foot.webp.
+         Calque image opaque dans le cadre ; la video reste sous le calque. */
+      (function () {
+          var SRC = 'assets/foot.webp?v=foot1';
+          function ensure() {
+              var sec = document.querySelector('[data-home-anchor="prova"]');
+              if (!sec) return;
+              var frame = sec.querySelector('.prova-room-frame');
+              if (!frame) return;
+              if (!sec.querySelector('img[data-prova-still]')) {
+                  var img = document.createElement('img');
+                  img.setAttribute('data-prova-still', '1');
+                  img.src = SRC;
+                  img.alt = '';
+                  img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none;z-index:1;transform:translateY(50px);';
+                  sec.insertBefore(img, sec.firstChild);
+              }
+              if (!sec.querySelector('[data-prova-fade]')) {
+                  var photo = sec.querySelector('img[data-prova-still]');
+                  var fade = document.createElement('div');
+                  fade.setAttribute('data-prova-fade', '1');
+                  fade.style.cssText = 'position:absolute;left:0;right:0;bottom:calc(-50px);height:calc(122 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14 / 0) 0%, rgb(8 21 14 / 0.3) 30%, rgb(8 21 14 / 0.65) 45%, rgb(8 21 14) 58%, rgb(8 21 14) 100%);';
+                  sec.insertBefore(fade, photo.nextSibling);
+              }
+              if (!sec.querySelector('[data-prova-fade-top]')) {
+                  var photo = sec.querySelector('img[data-prova-still]');
+                  var fadeTop = document.createElement('div');
+                  fadeTop.setAttribute('data-prova-fade-top', '1');
+                  fadeTop.style.cssText = 'position:absolute;left:0;right:0;top:calc(50px);height:calc(280 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14) 0%, rgb(8 21 14) 30%, rgb(8 21 14 / 0.65) 45%, rgb(8 21 14 / 0.3) 62%, rgb(8 21 14 / 0) 100%);';
+                  sec.insertBefore(fadeTop, photo.nextSibling);
+              }
+              var vids = frame.querySelectorAll('video');
+              for (var i = 0; i < vids.length; i++) vids[i].style.visibility = 'hidden';
+              var imgs = frame.querySelectorAll('img:not([data-prova-still])');
+              for (var j = 0; j < imgs.length; j++) imgs[j].style.visibility = 'hidden';
+          }
+          ensure();
+          setInterval(ensure, 400);
+      })();
+      </script>
+      <script>
+      window.__ws='start';
+      try {
+        /* Detecteur workshop : la video se lit DEPUIS LE DEBUT quand sa section est
+           a l'ecran ; des que la personne ATTEINT la section catalog (le code colle),
+           la video se met en PAUSE et REVIENT A ZERO. Scan continu (400 ms) pour
+           relier la video meme apres un changement de route (React la recree). */
+        var catalogInView = false;
+        function bindOne(v) {
+          if (v.__wsBound) return;
+          v.__wsBound = true;
+          v.muted = true;
+          var _play = v.play.bind(v), _pause = v.pause.bind(v);
+          v.play = function () { return Promise.resolve(v); };
+          v.pause = function () {};
+          function stopReset() { _pause(); v.currentTime = 0; }
+          function playFrom0() { v.currentTime = 0; _play().catch(function () {}); }
+          var catalog = document.querySelector('.catalog-section');
+          if (catalog && !catalog.__wsCat) {
+            catalog.__wsCat = true;
+            new IntersectionObserver(function (es) {
+              catalogInView = es[0].isIntersecting;
+              if (catalogInView) stopReset();
+            }, { threshold: 0 }).observe(catalog);
+          }
+          new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) { if (!catalogInView) playFrom0(); }
+            else { stopReset(); }
+          }, { threshold: 0.2 }).observe(v);
+        }
+        function scan() {
+          [].slice.call(document.querySelectorAll('video')).forEach(function (v) {
+            var s = v.currentSrc || v.src || (v.querySelector('source') || {}).src || '';
+            if (s.indexOf('workshop-anoof') !== -1) bindOne(v);
+          });
+        }
+        scan();
+        setInterval(scan, 400);
+        window.__ws = 'ok';
+      } catch(e) { window.__ws='err:'+e.message; }
+      </script>
+  </body>
+</html>

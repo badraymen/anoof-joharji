@@ -1,0 +1,12 @@
+_*.py
+_*.json
+_*.html
+_*.svg
+_*.txt
+*.bak
+*.bak-*
+nul
+capture_hero.png
+dl-progress.json
+image-map.json
+section1-textes.json

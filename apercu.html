@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Anoof Joharji — aperçu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@200;300;400;500&family=Instrument+Serif:ital@0;1&family=Cormorant+Garamond:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#08150e;          /* umber/night du site */
+    --cream:#feeac6;       /* cream du site (texte) */
+    --muted:rgba(254,234,198,.55);
+    --line:rgba(254,234,198,.18);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:transparent;
+    color:var(--cream);
+    font-family:'Readex Pro',system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;padding:48px 24px;
+    -webkit-font-smoothing:antialiased;
+    position:relative;
+  }
+  /* image du fond de la page de chargement, opacité très faible (à peine visible) */
+  body::before{
+    content:'';position:fixed;inset:0;z-index:-1;
+    background:url('assets/loading-bg.webp?v=2') center/cover no-repeat;
+    opacity:0.05;
+    filter:blur(3px);
+  }
+  /* vignette en PNG (dithering intégré, zéro banding) */
+  body::after{
+    content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:url('assets/vignette.png?v=5') center/cover no-repeat;
+  }
+  /* grain : texture granuleuse par-dessus le fond */
+  html::after{
+    content:'';position:fixed;inset:0;z-index:99998;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size:170px 170px;
+    opacity:0.6;mix-blend-mode:overlay;
+  }
+  .wrap{max-width:640px;width:100%}
+  @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .wrap{animation:pageIn .8s ease both}
+  .err404{position:absolute;top:90px;left:0;right:0;text-align:center;animation:pageIn .8s ease both}
+  .n404{
+    font-family:'Instrument Serif','Cormorant Garamond',Georgia,serif;
+    font-size:clamp(40px,8vw,64px);line-height:1;color:var(--cream);font-weight:400;
+  }
+  .nfound{
+    font-family:'Instrument Serif','Cormorant Garamond',Georgia,serif;
+    font-size:clamp(13px,2vw,16px);letter-spacing:.28em;text-transform:uppercase;
+    color:var(--muted);margin-top:10px;font-weight:400;
+  }
+  .logo{display:block;margin:0 auto 20px}
+  .logo img{
+    width:220px;display:block;margin:0 auto;
+    /* même filtre que l'écran de chargement du site : wordmark sombre → cream sur fond sombre */
+    filter:invert(93%) sepia(6%) saturate(300%) hue-rotate(340deg) brightness(95%);
+  }
+  .rule{width:46px;height:1px;background:var(--line);margin:0 auto 20px}
+  h1{
+    font-size:18px;font-weight:300;line-height:1.6;
+    margin-bottom:18px;color:var(--cream);
+  }
+  p{
+    font-size:12px;font-weight:200;line-height:1.8;
+    color:var(--muted);
+  }
+  .hala{
+    margin-bottom:20px;font-size:clamp(24px,4.4vw,34px);font-weight:300;
+    color:var(--cream);letter-spacing:.01em;line-height:1.6;
+  }
+  .back-btn{
+    display:inline-block;margin-top:30px;padding:12px 30px;
+    border:1px solid var(--cream);border-radius:2px;
+    color:var(--cream);text-decoration:none;
+    font-family:'Readex Pro',system-ui,sans-serif;font-size:14px;font-weight:300;
+    transition:background .25s ease,color .25s ease;
+  }
+  .back-btn:hover{background:var(--cream);color:var(--bg)}
+  html{background:var(--bg)}
+  /* fondu de passage : la page vient du noir */
+  #fade{position:fixed;inset:0;background:var(--bg);z-index:9999;opacity:1;pointer-events:none;transition:opacity .6s ease}
+</style>
+</head>
+<body>
+  <div id="fade"></div>
+  <div class="err404">
+    <div class="n404">404</div>
+    <div class="nfound">Not Found</div>
+  </div>
+  <div class="wrap">
+    <span class="logo"><img src="assets/logo-header.svg" alt="Anoof Joharji"></span>
+    <div class="rule"></div>
+    <h1>هلا انوف<br>هذي معاينة للموقع<br>وبموافقتك، باقي المحتوى بيكون متاح هنا.</h1>
+    <p>الله يعطيك العافية</p>
+    <a class="back-btn" href="/">الرجوع إلى الموقع</a>
+  </div>
+  <script>
+    // la page vient du noir : fondu de l'overlay à l'ouverture
+    window.addEventListener('load', function () {
+      var f = document.getElementById('fade');
+      requestAnimationFrame(function () { f.style.opacity = '0'; });
+    });
+    // retour au site : fondu vers le noir puis navigation
+    function goHome() {
+      var f = document.getElementById('fade');
+      f.style.opacity = '1';
+      setTimeout(function () { location.href = '/'; }, 600);
+    }
+    document.querySelector('.back-btn').addEventListener('click', function (e) {
+      e.preventDefault();
+      goHome();
+    });
+    // Tout le message 404 est cliquable pour revenir au site : retour garanti,
+    // independant de l'historique du navigateur (le bouton precedent ne marche pas toujours).
+    ['.err404', '.wrap'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      el.style.cursor = 'pointer';
+      el.addEventListener('click', goHome);
+    });
+    // bouton precedent du navigateur → accueil du site, dans tous les cas.
+    // On empile une entree pour que "precedent" existe toujours (meme si la 404
+    // est la seule page ouverte), et on renvoie vers l'accueil sans empiler.
+    history.pushState({ preview: true }, '', location.href);
+    window.addEventListener('popstate', function () {
+      location.replace('/');
+    });
+  </script>
+</body>
+</html>
