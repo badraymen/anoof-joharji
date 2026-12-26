@@ -43,7 +43,6 @@
     </head>
 
     <body class="loading">
-        <script>window.__P=[];(function(){var o=history.pushState.bind(history);history.pushState=function(s,t,u){window.__P.push('P '+u);return o(s,t,u);};var r=history.replaceState.bind(history);history.replaceState=function(s,t,u){window.__P.push('R '+u);return r(s,t,u);};})();</script>
         <div id="fade" style="position:fixed;inset:0;background:#08150e;z-index:99999;opacity:0;pointer-events:none;transition:opacity .5s ease"></div>
         <script>
         /* Navigation de contenu (Collection, Discover Orbit, cartes produits…) → page 404 (apercu.html).
@@ -73,7 +72,7 @@
                 if (/^https?:\/\//i.test(href)) return;               // lien externe (Instagram…) → ouvre normalement
                 // navigation de contenu → page 404 (fondu noir)
                 e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
-                location.replace('apercu.html?v=5');
+                location.replace('apercu.html?v=6');
             }
             document.addEventListener('click', go, true);
         })();

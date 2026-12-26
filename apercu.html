@@ -107,6 +107,9 @@
     <a class="back-btn" href="/">الرجوع إلى الموقع</a>
   </div>
   <script>
+    // Accueil adaptatif : GitHub Pages sert le site sous /anoof-joharji/, en local a la racine.
+    // On derive le chemin depuis l'URL courante pour que le retour marche partout.
+    var HOME = location.pathname.replace(/[^/]*$/, '');
     // la page vient du noir : fondu de l'overlay à l'ouverture
     window.addEventListener('load', function () {
       var f = document.getElementById('fade');
@@ -116,9 +119,11 @@
     function goHome() {
       var f = document.getElementById('fade');
       f.style.opacity = '1';
-      setTimeout(function () { location.href = '/'; }, 600);
+      setTimeout(function () { location.href = HOME; }, 600);
     }
-    document.querySelector('.back-btn').addEventListener('click', function (e) {
+    var btn = document.querySelector('.back-btn');
+    btn.href = HOME;
+    btn.addEventListener('click', function (e) {
       e.preventDefault();
       goHome();
     });
@@ -134,7 +139,7 @@
     // est la seule page ouverte), et on renvoie vers l'accueil sans empiler.
     history.pushState({ preview: true }, '', location.href);
     window.addEventListener('popstate', function () {
-      location.replace('/');
+      location.replace(HOME);
     });
   </script>
 </body>
