@@ -47,7 +47,7 @@
 
     <body class="loading">
         <div id="fade" style="position:fixed;inset:0;background:#08150e;z-index:99999;opacity:0;pointer-events:none;transition:opacity .5s ease"></div>
-        <style>.home-follow { display: none !important; }
+        <style>.home-follow:not(.roll-trigger) { display: none !important; }
         @media (max-width:640px){ .home-read .split--words { transform: translateY(-30px) !important; } }
         /* Logo header agrandi AU PC seulement (le telephone garde sa taille d'origine 34px) */
         @media (min-width:641px){ .header-logo{height:60px !important;width:283px !important} }</style>
