@@ -9,6 +9,9 @@
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <!-- Precharge l'image du hero : elle remplit le trou entre la page de chargement
+             et le site (evite le fond vert vide). -->
+        <link rel="preload" as="image" href="scene/poster-hero.webp?v=ph2" />
         <meta
             name="description"
             content="Anoof Joharji. High jewellery made by hand in Saudi Arabia, five generations since 1881."
@@ -39,11 +42,15 @@
       <link rel="modulepreload" crossorigin href="assets/motion-DkGfgpBf.js">
       <link rel="modulepreload" crossorigin href="assets/react-C9ZaLTBV.js">
       <link rel="modulepreload" crossorigin href="assets/preload-helper-BZ1Pz5am.js">
-      <link rel="stylesheet" crossorigin href="assets/index-D1BCwr6u.css?v=12">
+      <link rel="stylesheet" crossorigin href="assets/index-D1BCwr6u.css?v=16">
     </head>
 
     <body class="loading">
         <div id="fade" style="position:fixed;inset:0;background:#08150e;z-index:99999;opacity:0;pointer-events:none;transition:opacity .5s ease"></div>
+        <style>.home-follow { display: none !important; }
+        @media (max-width:640px){ .home-read .split--words { transform: translateY(-30px) !important; } }
+        /* Logo header agrandi AU PC seulement (le telephone garde sa taille d'origine 34px) */
+        @media (min-width:641px){ .header-logo{height:60px !important;width:283px !important} }</style>
         <script>
         /* Navigation de contenu (Collection, Discover Orbit, cartes produits…) → page 404 (apercu.html).
            Les contrôles du header (logo, menu, close, langue, panier, back-to-top) gardent leur comportement normal.
@@ -82,8 +89,8 @@
             /* Le site est visible pendant le chargement → les animations se jouent. */
             /* Remplace l'animation 3D du hero par l'image (poster) : on masque le canvas WebGL de la scène. */
             [data-home-anchor="track"] canvas:not([data-hero-seq]) { display: none !important; }
-            /* Page de chargement : vert de l'image (Anoof) au lieu du marron d'origine. */
-            [data-scene-loader] { background-color: #252f29 !important; }
+            /* 3D supprimee : le loader de scene ne doit jamais apparaitre (nul part). */
+            [data-scene-loader] { display: none !important; }
             /* Lève le scroll-lock du bundle : les textes ne doivent jamais figer le scroll. */
             html { overflow-y: auto !important; }
             /* Hero : "Heritage" en haut-droite (descendu, taille réduite), "Modern" en bas-gauche. */
@@ -108,10 +115,12 @@
                 .story-photo { margin-top: 70px !important; }
             }
             /* Page de chargement : superposée au site, fade out JS (pas de CSS transition). */
-            #loading-page { position: fixed; inset: 0; z-index: 99999; background: #14221b url('scene/loading-official.webp') center/cover no-repeat;
+            #loading-page { position: fixed; inset: 0; z-index: 99999; background: #14221b url('scene/loading-official.webp') center 42%/cover no-repeat;
                 display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: calc(63vh - 20px); }
             #loading-page.done { pointer-events: none; }
-            /* Le site est visible sous la page de chargement. */
+            /* Le site NE doit pas flasher sous la page de chargement : contenu masque
+               pendant le chargement, revele quand la page de chargement part. */
+            body.loading #root { visibility: hidden; }
             #loading-page .lw { display: block; overflow: hidden; transform: translateX(45px); }
             #loading-page .lw img { width: 220px; display: block; filter: invert(93%) sepia(6%) saturate(300%) hue-rotate(340deg) brightness(95%); }
             #loading-page .ll { position: relative; display: block; width: 160px; height: 1px; margin-top: 28px; transform: translateX(45px);
@@ -172,6 +181,18 @@
             /* Fleche : dans le flux apres le texte (plus de decalage fixe qui la fait chevaucher) */
             .arrow-link-arrow{position:relative !important;top:auto !important;left:auto !important;display:inline-block !important;margin-left:6px !important;vertical-align:middle !important}
         }
+        /* === MOBILE ONLY : page de chargement + logo footer (rien ne touche PC) === */
+        @media (max-width:640px){
+            /* Page de chargement : logo centre (plus le decale PC), taille adaptee, barre espacee sous le logo */
+            #loading-page{ padding-top:48vh !important; }
+            #loading-page .lw{ transform:translateX(0) !important; }
+            #loading-page .lw img{ width:160px !important; }
+            #loading-page .ll{ transform:translateX(0) !important; margin-top:24px !important; width:130px !important; }
+            /* Logo footer (signature Anoof Joharji) : agrandir, mobile seulement */
+            [class*="79.99"]{ width:132px !important; height:35px !important; }
+            /* 3D supprimee : masquer le loader de scene (fond vert + message d'erreur), mobile seulement */
+            [data-scene-loader]{ display:none !important; }
+        }
         </style>
         <script>
         /* Roll langue au tap (mobile) : one-shot ~0.7s puis retour au repos */
@@ -227,30 +248,34 @@
             (function () {
                 var lp = document.getElementById('loading-page');
                 if (!lp) return;
-                /* Une seule page de chargement par onglet : sautée au rafraîchissement. */
-                if (sessionStorage.getItem('anoof-loaded') === '1') {
+                var isMobile = window.innerWidth < 640;
+                /* PC : page de chargement sautee au rafraichissement (on garde le saut). */
+                if (!isMobile && sessionStorage.getItem('anoof-loaded') === '1') {
                     lp.style.display = 'none';
                     document.body.classList.remove('loading');
+                    document.body.style.background = '#14221b';
                     var s0 = document.createElement('script');
                     s0.type = 'module'; s0.crossOrigin = 'anonymous';
-                    s0.src = 'assets/index-anoof-v2.js?v=ws81';
+                    s0.src = 'assets/index-anoof-v2.js?v=ws83';
                     document.body.appendChild(s0);
                     return;
                 }
+                /* Telephone : la page de chargement rejoue A CHAQUE entree/rafraichissement. */
                 sessionStorage.setItem('anoof-loaded', '1');
-                /* Fond noir : le fade-in sort du noir. */
-                document.body.style.background = '#14221b';
-                /* Fade-in JS (rAF) : le loader sort du noir petit a petit. */
-                lp.style.transition = 'none';
-                lp.style.opacity = '0';
-                var fadeInStart = performance.now();
-                (function fadeIn(now) {
-                    var t = Math.min(1, ((now || performance.now()) - fadeInStart) / 1200);
-                    lp.style.opacity = String(t);
-                    if (t < 1) requestAnimationFrame(fadeIn);
-                })();
-                /* Bundle charge AU moment du reveal : les animations d'entree
-                   des textes se jouent pendant le fondu de sortie -> visibles. */
+                /* Fond : sur mobile, le poster du hero (pas de vert brut entre loader et hero). */
+                var isMobile = window.innerWidth < 640;
+                document.body.style.background = isMobile
+                    ? "#14221b url('scene/poster-hero-mobile.webp?v=m1') center/cover no-repeat"
+                    : '#14221b';
+                /* Animation du loader en CSS (opacite) : elle tourne sur le thread
+                   compositeur, donc fluide meme pendant que le bundle se lit. */
+                var st = document.createElement('style');
+                st.textContent = '@keyframes lpIn{from{opacity:0}to{opacity:1}}'
+                    + '@keyframes lpOut{from{opacity:1}to{opacity:0}}'
+                    + '#loading-page{animation:lpIn ' + (isMobile ? 0.6 : 1.2) + 's ease-out both}'
+                    + '#loading-page.done{animation:lpOut ' + (isMobile ? 0.5 : 0.9) + 's ease-in-out both}';
+                document.head.appendChild(st);
+                /* Bundle lance des le depart : rendu PENDANT le chargement (derriere le loader). */
                 var bundleLoaded = false;
                 function loadBundle() {
                     if (bundleLoaded) return;
@@ -258,33 +283,62 @@
                     var s = document.createElement('script');
                     s.type = 'module';
                     s.crossOrigin = 'anonymous';
-                    s.src = 'assets/index-anoof-v2.js?v=ws81';
+                    s.src = 'assets/index-anoof-v2.js?v=ws83';
                     document.body.appendChild(s);
                 }
+                loadBundle();
                 var ll = lp.querySelector('.ll i');
-                var start = performance.now(), minTime = 2500;
-                /* Fondu JS lisse au revealed. */
-                function smoothReveal() {
-                    lp.style.transition = 'none';
-                    var duration = 900, t0 = performance.now();
-                    function step(now) {
-                        var t = Math.min(1, (now - t0) / duration);
-                        var eased = t * t * (3 - 2 * t);
-                        lp.style.opacity = String(1 - eased);
-                        if (t < 1) requestAnimationFrame(step);
-                        else lp.style.display = 'none';
-                    }
-                    requestAnimationFrame(step);
-                }
+                var start = performance.now(), minTime = isMobile ? 3200 : 2500;
                 (function tick() {
                     var p = Math.min(1, (performance.now() - start) / minTime);
                     if (ll) ll.style.transform = 'scaleX(' + p + ')';
                     if (p < 1) requestAnimationFrame(tick);
-                    else {
+                })();
+                /* Sur mobile, le poster du hero passe en version reduite (1920) pour
+                   alleger le dechargement ; le PC garde le 4K. */
+                function swapMobilePoster() {
+                    var im = document.querySelector('img[src*="poster-hero.webp"]');
+                    if (im && im.src.indexOf('poster-hero-mobile') < 0) im.src = 'scene/poster-hero-mobile.webp?v=m1';
+                }
+                /* Rejoue l'animation d'entree des textes du hero APRES le reveal.
+                   Elle se jouait pendant le chargement (derriere le masque) -> invisible.
+                   On remet --t a 0 puis on le fait remonter pour la rejouer a vue.
+                   Seuls les conteneurs DEJA FINIS (--t >= 0.9) sont rejoues ; ceux en
+                   cours (mobile) sont laisses au bundle (ils se voient deja). */
+                function replayEntrance() {
+                    var host = document.querySelector('.home-read');
+                    if (!host) return;
+                    var els = host.querySelectorAll('[style*="--t"]');
+                    var targets = [];
+                    for (var i = 0; i < els.length; i++) {
+                        var cur = parseFloat(els[i].style.getPropertyValue('--t'));
+                        if (cur >= 0.9) targets.push(els[i]);
+                    }
+                    if (!targets.length) return;
+                    for (var i = 0; i < targets.length; i++) targets[i].style.setProperty('--t', '0');
+                    var dur = 1800, t0 = performance.now();
+                    (function step(now) {
+                        var p = Math.min(1, ((now || performance.now()) - t0) / dur);
+                        var e = p * p * (3 - 2 * p);
+                        for (var i = 0; i < targets.length; i++) targets[i].style.setProperty('--t', e.toFixed(4));
+                        if (p < 1) requestAnimationFrame(step);
+                    })();
+                }
+                /* Reveal quand le site est RENDU et que le temps minimum est passe.
+                   Le bundle charge pendant le chargement : le texte est pret des que
+                   la page de chargement part (pas de retard). */
+                (function check() {
+                    var root = document.getElementById('root');
+                    var ready = root && root.children.length > 0;
+                    var elapsed = performance.now() - start >= minTime;
+                    if (ready && elapsed) {
                         lp.classList.add('done');
                         document.body.classList.remove('loading');
-                        loadBundle();
-                        smoothReveal();
+                        replayEntrance();
+                        if (isMobile) { swapMobilePoster(); setTimeout(swapMobilePoster, 1500); }
+                        setTimeout(function () { lp.style.display = 'none'; window.__revealDone = true; }, isMobile ? 500 : 900);
+                    } else {
+                        setTimeout(check, 80);
                     }
                 })();
             })();
@@ -302,7 +356,7 @@
         /* Fondu poster -> video : calque image poster au-dessus de la video,
            qui se fond en sortant au premier scroll (lisse le micro-saut). */
         var ov = document.createElement('img');
-        ov.src = 'scene/poster-hero.webp?v=anoof3';
+        ov.src = 'scene/poster-hero.webp?v=ph2';
         ov.alt = '';
         ov.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:opacity 0.5s ease-out;pointer-events:none;';
         (video.parentElement || video.parentNode).appendChild(ov);
@@ -406,12 +460,19 @@
             host.appendChild(canvas);
             ctx=canvas.getContext('2d');
             v.style.display='none';
-            for(var i=0;i<N;i++){
-              var im=new Image();
-              im.onload=function(){loaded++; if(loaded>=N) window.__heroFramesReady=true;};
-              im.src='scene/hero-frames/f_'+String(i+1).padStart(3,'0')+'.webp';
-              frames.push(im);
-            }
+            /* Decodage des 124 frames DIFFERE jusqu'a la fin du fondu de chargement :
+               le thread reste libre pendant la transition (loader + texte fluides),
+               les images se chargent ensuite. */
+            (function loadFramesWhenReady(){
+              if(window.__revealDone){
+                for(var i=0;i<N;i++){
+                  var im=new Image();
+                  im.onload=function(){loaded++; if(loaded>=N) window.__heroFramesReady=true;};
+                  im.src='scene/hero-frames/f_'+String(i+1).padStart(3,'0')+'.webp';
+                  frames.push(im);
+                }
+              } else setTimeout(loadFramesWhenReady, 150);
+            })();
             return true;
           }
           var cw=0, ch=0, endYCache=0;
@@ -473,7 +534,8 @@
               <style>/* Pas d'effet de scroll (parallax) sur l'image de la section Prova */
       .prova-room{transform:none !important;}
       /* Section raccourcie : hauteur ajustee au cadre photo (plus d'espace vide) */
-      [data-home-anchor="prova"]{height:calc(660 * var(--u)) !important;}
+      [data-home-anchor="prova"]{height:calc(992 * var(--u)) !important;}
+      @media (max-width:640px){[data-home-anchor="prova"]{height:calc(660 * var(--u)) !important;}}
       /* Bloc fixe : aucun effet de scroll sur le titre/texte/photo */
       [data-home-anchor="prova"] .prova-drift{transform:none !important;}
       [data-home-anchor="prova"] .split-unit{transform:none !important;opacity:1 !important;}
@@ -482,26 +544,32 @@
       /* Masque le fond floute React qui recouvrait la photo foot.webp */
       [data-home-anchor="prova"] .blur-xl{display:none !important;}
       /* Le texte (titre/paragraphe/bouton) reste au-dessus de la photo */
-      [data-home-anchor="prova"] .prova-flow{position:relative !important; z-index:2 !important;}</style>
+      [data-home-anchor="prova"] .prova-flow{position:relative !important; z-index:2 !important;}
+      /* Bloc detail (Three jewels, one constellation) : decale titre + texte a droite (translateX fiable) */
+      .step-flow[class*="gx-3"]{transform:translateX(24px) !important;}</style>
       <script>
       /* Section Prova : la video living-room est remplacee par la photo foot.webp.
          Calque image opaque dans le cadre ; la video reste sous le calque. */
       (function () {
-          var SRC = 'assets/prova-portrait.webp?v=port7';
           function ensure() {
               var sec = document.querySelector('[data-home-anchor="prova"]');
               if (!sec) return;
               var frame = sec.querySelector('.prova-room-frame');
               if (!frame) return;
+              var mobile = innerWidth < 640;
+              var SRC = mobile ? 'assets/prova-portrait.webp?v=port7' : 'assets/foot.webp?v=foot1';
               if (!sec.querySelector('[data-prova-still]')) {
                   const img = document.createElement('img');
                   img.setAttribute('data-prova-still', '1');
                   img.src = SRC;
                   img.alt = '';
-                  img.style.cssText = 'position:absolute;left:0;right:0;top:calc(128 * var(--u));height:calc(840 * var(--u));width:100%;object-fit:cover;object-position:50% 40%;opacity:1;pointer-events:none;z-index:1;';
+                  img.style.cssText = mobile
+                      ? 'position:absolute;left:0;right:0;top:calc(128 * var(--u));height:calc(840 * var(--u));width:100%;object-fit:cover;object-position:50% 40%;opacity:1;pointer-events:none;z-index:1;'
+                      : 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;pointer-events:none;z-index:1;transform:translateY(50px);';
                   sec.insertBefore(img, sec.firstChild);
               }
-              // zoom-out-on-scroll: bijou commence zoomé, le scroll dézoome jusqu'à tout montrer
+              if (mobile) {
+              // zoom-out-on-scroll (mobile only): bijou commence zoomé, le scroll dézoome
               sec.style.overflow = 'hidden';
               const applyZoom = () => {
                   const im = sec.querySelector('[data-prova-still]');
@@ -528,6 +596,7 @@
                   addEventListener('scroll', applyZoom, {passive: true});
                   addEventListener('resize', applyZoom);
               }
+              }
               if (!sec.querySelector('[data-prova-fade]')) {
                   var photo = sec.querySelector('img[data-prova-still]');
                   var fade = document.createElement('div');
@@ -539,7 +608,9 @@
                   var photo = sec.querySelector('img[data-prova-still]');
                   var fadeTop = document.createElement('div');
                   fadeTop.setAttribute('data-prova-fade-top', '1');
-                  fadeTop.style.cssText = 'position:absolute;left:0;right:0;top:0;height:calc(300 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14) 0%, rgb(8 21 14) 42%, rgb(8 21 14 / 0.72) 58%, rgb(8 21 14 / 0.35) 76%, rgb(8 21 14 / 0) 100%);';
+                  fadeTop.style.cssText = mobile
+                      ? 'position:absolute;left:0;right:0;top:0;height:calc(300 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14) 0%, rgb(8 21 14) 42%, rgb(8 21 14 / 0.72) 58%, rgb(8 21 14 / 0.35) 76%, rgb(8 21 14 / 0) 100%);'
+                      : 'position:absolute;left:0;right:0;top:calc(50px);height:calc(280 * var(--u));pointer-events:none;z-index:1;background:linear-gradient(to bottom, rgb(8 21 14) 0%, rgb(8 21 14) 30%, rgb(8 21 14 / 0.65) 45%, rgb(8 21 14 / 0.3) 62%, rgb(8 21 14 / 0) 100%);';
                   sec.insertBefore(fadeTop, photo.nextSibling);
               }
               var vids = frame.querySelectorAll('video');
@@ -595,12 +666,11 @@
       </script>
       <script>
       /* Anneau makers-mark (logo tournant) : le deplacer a DROITE, sur la jonction
-         photo/vidéo de la section story, en chevauchant les deux. Mobile uniquement.
+         photo/vidéo de la section story, en chevauchant les deux. Mobile + PC.
          Le bundle impose top/left (priorite superieure au CSS), donc on force via
          style inline !important. Valeurs verifiees : anneau a x=270, y=6090 (jonction). */
       (function(){
         function place(){
-          if(window.innerWidth>640) return;
           var m=document.querySelector('.makers-mark'); if(!m) return;
           var op=m.offsetParent; if(!op) return;
           var sec=m.closest('section,[data-home-anchor]')||document;
@@ -614,7 +684,8 @@
           var line=photo.getBoundingClientRect().bottom+sy;
           var opTop=op.getBoundingClientRect().top+sy;
           var rh=m.getBoundingClientRect().height;
-          m.style.setProperty('top',(line-opTop-rh/2)+'px','important');
+          var up=(window.innerWidth>640)?24:0;
+          m.style.setProperty('top',(line-opTop-rh/2-up)+'px','important');
           m.style.setProperty('left','auto','important');
           m.style.setProperty('right','8px','important');
         }
