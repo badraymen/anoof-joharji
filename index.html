@@ -34,7 +34,7 @@
 
         <link rel="preload" href="fonts/cotype/aeonik-regular.ttf" as="font" type="font/ttf" crossorigin />
         <link rel="preload" href="fonts/jen-wagner/editors-note-light-italic.woff" as="font" type="font/woff" crossorigin />
-        <link rel="stylesheet" href="fonts/myfonts/Latente.css" />
+        <link rel="stylesheet" href="fonts/myfonts/anoof.css" />
 
         <title>Anoof Joharji</title>
       <!-- Le bundle React est ajouté dynamiquement APRÈS la page de chargement (voir plus bas). -->
@@ -50,7 +50,7 @@
         <style>.home-follow:not(.roll-trigger) { display: none !important; }
         /* Supprime nom + prix des cartes produit (section catalogue) */
         .product-card-caption .type-button, .product-card-caption .type-ui { display: none !important; }
-        /* Supprime la notice de rotation Latente (apparat en mode paysage) */
+        /* Supprime la notice de rotation (apparat en mode paysage) */
         .rotate-notice { display: none !important; }
         /* Supprime les photos workshop Inès (équipe) — le portrait niqab/ines-ribeiro reste visible */
         img[src*="workshop-ines"] { display: none !important; }
@@ -238,7 +238,7 @@
             <span class="ll"><i></i></span>
         </div>
         <script>
-            /* Supprime TOUTE 3D : bloque les contextes WebGL (scène Latente + moteur 3D désactivés).
+            /* Supprime TOUTE 3D : bloque les contextes WebGL (scène 3D + moteur désactivés).
                Le site garde uniquement le 2D (vidéo hero, textes). Gain GPU + perf. */
             (function () {
                 var orig = HTMLCanvasElement.prototype.getContext;
