@@ -50,6 +50,10 @@
         <style>.home-follow:not(.roll-trigger) { display: none !important; }
         /* Supprime nom + prix des cartes produit (section catalogue) */
         .product-card-caption .type-button, .product-card-caption .type-ui { display: none !important; }
+        /* Supprime la notice de rotation Latente (apparat en mode paysage) */
+        .rotate-notice { display: none !important; }
+        /* Supprime les photos workshop Inès (équipe) — le portrait niqab/ines-ribeiro reste visible */
+        img[src*="workshop-ines"] { display: none !important; }
         @media (max-width:640px){ .home-read .split--words { transform: translateY(-30px) !important; } }
         /* Logo header agrandi AU PC seulement (le telephone garde sa taille d'origine 34px) */
         @media (min-width:641px){ .header-logo{height:60px !important;width:283px !important} }</style>
