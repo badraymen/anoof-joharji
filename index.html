@@ -199,6 +199,11 @@
             /* 3D supprimee : masquer le loader de scene (fond vert + message d'erreur), mobile seulement */
             [data-scene-loader]{ display:none !important; }
         }
+        /* === MOBILE FIX : texte du hero lisible au-dessus du bijou (pendentif clair) === */
+        @media (max-width:768px){
+            .home-read .split-unit{ text-shadow:0 1px 8px rgba(8,21,14,.95), 0 0 20px rgba(8,21,14,.9); }
+            .home-read .split--words.absolute{ text-shadow:0 1px 8px rgba(8,21,14,.95), 0 0 20px rgba(8,21,14,.9); }
+        }
         </style>
         <script>
         /* Roll langue au tap (mobile) : one-shot ~0.7s puis retour au repos */
